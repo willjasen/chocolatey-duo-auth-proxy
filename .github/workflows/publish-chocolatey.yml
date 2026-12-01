@@ -9,8 +9,7 @@ on:
       - tools/**
   workflow_dispatch:
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: chocolatey-publish
@@ -20,8 +19,12 @@ jobs:
   publish:
     name: Pack and publish Duo Authentication Proxy package
     runs-on: windows-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
 
       - name: Install Chocolatey
         shell: pwsh

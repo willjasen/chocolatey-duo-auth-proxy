@@ -5,8 +5,7 @@ on:
     - cron: '17 9 * * *'
   workflow_dispatch:
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: chocolatey-publish
@@ -15,12 +14,15 @@ concurrency:
 jobs:
   check:
     runs-on: windows-latest
+    permissions:
+      contents: write
     env:
       DUO_UPDATE_WEBHOOK_URL: ${{ secrets.DUO_UPDATE_WEBHOOK_URL }}
     steps:
       - uses: actions/checkout@v5
         with:
           ref: main
+          persist-credentials: false
 
       - name: Check for a newer Duo Authentication Proxy release
         id: update
@@ -47,9 +49,12 @@ jobs:
       - name: Record published version
         if: steps.update.outputs.update_available == 'true'
         shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          gh auth setup-git
           git add duo-auth-proxy.nuspec tools/chocolateyinstall.ps1
           git commit -m "Update Duo Authentication Proxy package to ${{ steps.update.outputs.version }}" -m "Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>"
           if ($LASTEXITCODE -ne 0) { throw 'Failed to commit the published package version.' }

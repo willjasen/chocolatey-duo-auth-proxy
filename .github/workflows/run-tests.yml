@@ -5,15 +5,18 @@ on:
     branches:
       - main
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
   test-build-for-duo-auth-proxy-package:
     name: Test build for Duo Auth Proxy package
     runs-on: windows-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
 
       - name: Install Chocolatey
         shell: pwsh
