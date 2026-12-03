@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 $toolsDir   = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
-$version	= '6.8.1'
-$url		= "https://dl.duosecurity.com/duoauthproxy-6.8.1.exe"
+$version	= '6.8.2'
+$url		= "https://dl.duosecurity.com/duoauthproxy-6.8.2.exe"
 
 $packageArgs = @{
   packageName   = $env:ChocolateyPackageName
@@ -11,7 +11,7 @@ $packageArgs = @{
 
   softwareName  = 'Duo Security Authentication Proxy*'
 
-  checksum      = 'a108494fd20c1a6ae4fb0ecb346688639f6d8c261cc6bab7709c1af76be0b47b'
+  checksum      = '753911e9f213f0067a91be82f07f1900e22827cd3072fecdf384fc691e522f7f'
   checksumType  = 'sha256'
 
   silentArgs    = "/S"
